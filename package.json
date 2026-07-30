@@ -1,0 +1,13 @@
+{
+  "name": "world-cup-26-predictor",
+  "version": "1.0.0",
+  "description": "A one-mistake-and-you're-out predictor game built on the real, final results of the 2026 FIFA World Cup.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": ["fifa", "world-cup-2026", "predictor-game", "vanilla-js"],
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

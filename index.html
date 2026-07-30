@@ -1,192 +1,268 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>World Cup 26 Predictor — One Wrong Pick Ends It</title>
-  <meta name="description" content="Predict every real result of the 2026 FIFA World Cup, one match at a time. One wrong pick ends your run." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
-  <a href="#main" class="skip-link">Skip to content</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>World Cup 26 Predictor — One Wrong Pick Ends It</title>
+    <meta
+      name="description"
+      content="Predict every real result of the 2026 FIFA World Cup, one match at a time. One wrong pick ends your run."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
 
-  <div class="stripe-field" aria-hidden="true">
-    <span></span>
-    <span></span>
-  </div>
+    <div class="stripe-field" aria-hidden="true">
+      <span></span>
+      <span></span>
+    </div>
 
-  <main id="main" tabindex="-1">
-    <!-- ======================= START SCREEN ======================= -->
-    <section class="screen active" id="screen-start" aria-labelledby="start-heading">
-      <div class="hero">
-        <p class="eyebrow">Canada · Mexico · United States · 2026</p>
-        <h1 class="hero-title" id="start-heading">
-          <span class="accent">PERFECT</span><br />
-          <span class="outline">PREDICTOR</span>
-        </h1>
-        <p class="hero-sub">
-          Every match below is a <strong>real, final result</strong> from the 2026 World Cup.
-          Pick the winner before the score is revealed. <strong>Get one wrong and the run ends.</strong>
-        </p>
+    <main id="main" tabindex="-1">
+      <!-- ======================= START SCREEN ======================= -->
+      <section
+        class="screen active"
+        id="screen-start"
+        aria-labelledby="start-heading"
+      >
+        <div class="hero">
+          <p class="eyebrow">Canada · Mexico · United States · 2026</p>
+          <h1 class="hero-title" id="start-heading">
+            <span class="accent">PERFECT</span><br />
+            <span class="outline">PREDICTOR</span>
+          </h1>
+          <p class="hero-sub">
+            Every match below is a <strong>real, final result</strong> from the
+            2026 World Cup. Pick the winner before the score is revealed.
+            <strong>Get one wrong and the run ends.</strong>
+          </p>
 
-        <div class="stat-row" id="start-stats" aria-hidden="false">
-          <div class="stat-cell">
-            <span class="label">High Score</span>
-            <span class="value" id="stat-high-score">—</span>
+          <div class="stat-row" id="start-stats" aria-hidden="false">
+            <div class="stat-cell">
+              <span class="label">High Score</span>
+              <span class="value" id="stat-high-score">—</span>
+            </div>
+            <div class="stat-cell">
+              <span class="label">Games Played</span>
+              <span class="value" id="stat-games-played">—</span>
+            </div>
+            <div class="stat-cell">
+              <span class="label">Matches</span>
+              <span class="value" id="stat-total-matches">—</span>
+            </div>
           </div>
-          <div class="stat-cell">
-            <span class="label">Games Played</span>
-            <span class="value" id="stat-games-played">—</span>
+
+          <div class="mode-select">
+            <span class="label" id="mode-label">Choose your challenge</span>
+            <div
+              class="mode-options"
+              role="radiogroup"
+              aria-labelledby="mode-label"
+              id="mode-options"
+            >
+              <!-- mode buttons injected by ui.js from WCGame.MODES -->
+            </div>
           </div>
-          <div class="stat-cell">
-            <span class="label">Matches</span>
-            <span class="value" id="stat-total-matches">—</span>
+
+          <button class="btn btn-primary" id="btn-start" type="button">
+            Start Challenge
+          </button>
+          <button
+            class="btn btn-secondary"
+            id="btn-continue"
+            type="button"
+            hidden
+          >
+            Continue Saved Game
+          </button>
+
+          <div class="leaderboard">
+            <p class="leaderboard-title">Leaderboard</p>
+            <div id="leaderboard-list" aria-live="polite">
+              <p class="lb-empty">
+                No games played yet — be the first on the board.
+              </p>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="mode-select">
-          <span class="label" id="mode-label">Choose your challenge</span>
-          <div class="mode-options" role="radiogroup" aria-labelledby="mode-label" id="mode-options">
-            <!-- mode buttons injected by ui.js from WCGame.MODES -->
+      <!-- ======================= GAME SCREEN ======================= -->
+      <section class="screen" id="screen-game" aria-labelledby="game-heading">
+        <h2 class="visually-hidden" id="game-heading">Match prediction</h2>
+        <div class="game-wrap">
+          <div class="game-topbar">
+            <div class="pod">
+              Score <span class="num" id="game-score">0</span>
+            </div>
+            <div class="pod" id="game-progress-pod">
+              Match <span class="num" id="game-progress">1 / 1</span>
+            </div>
+            <div class="pod streak">
+              Streak <span class="num" id="game-streak">0</span>
+            </div>
+            <button
+              class="mute-toggle"
+              id="btn-mute"
+              type="button"
+              aria-pressed="false"
+              aria-label="Mute sound effects"
+            >
+              🔊
+            </button>
           </div>
-        </div>
 
-        <button class="btn btn-primary" id="btn-start" type="button">Start Challenge</button>
-        <button class="btn btn-secondary" id="btn-continue" type="button" hidden>
-          Continue Saved Game
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Tournament progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            id="progress-track"
+          >
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <div class="match-meta">
+            <span class="match-stage" id="match-stage">—</span>
+            <div class="match-info">
+              <span id="match-date">—</span>
+              <span class="dot" aria-hidden="true">•</span>
+              <span id="match-venue">—</span>
+            </div>
+          </div>
+
+          <p class="draw-note" id="draw-note" aria-live="polite"></p>
+
+          <div class="arena" id="arena">
+            <button
+              class="team-card"
+              id="card-a"
+              type="button"
+              aria-pressed="false"
+            >
+              <div class="flag-wrap" id="flag-wrap-a">
+                <img id="flag-a" src="" alt="" />
+              </div>
+              <span class="team-name" id="name-a">—</span>
+              <span class="team-role">Team A</span>
+            </button>
+
+            <span class="vs-mark" aria-hidden="true">VS</span>
+
+            <button
+              class="team-card"
+              id="card-b"
+              type="button"
+              aria-pressed="false"
+            >
+              <div class="flag-wrap" id="flag-wrap-b">
+                <img id="flag-b" src="" alt="" />
+              </div>
+              <span class="team-name" id="name-b">—</span>
+              <span class="team-role">Team B</span>
+            </button>
+          </div>
+
+          <p class="arena-hint">Pick the winner — tap a card</p>
+        </div>
+      </section>
+
+      <!-- ======================= GAME OVER SCREEN ======================= -->
+      <section
+        class="screen"
+        id="screen-gameover"
+        aria-labelledby="gameover-heading"
+      >
+        <div class="gameover-card">
+          <p class="go-badge">Run Complete</p>
+          <h2 class="go-title" id="gameover-heading">GAME OVER</h2>
+          <p class="go-sub" id="gameover-sub">—</p>
+          <p class="hs-flag" id="hs-flag">New High Score</p>
+
+          <div class="final-stats">
+            <div class="stat-cell">
+              <span class="label">Final Score</span>
+              <span class="value" id="final-score">0</span>
+            </div>
+            <div class="stat-cell">
+              <span class="label">Correct Picks</span>
+              <span class="value" id="final-correct">0</span>
+            </div>
+            <div class="stat-cell">
+              <span class="label">Best Streak</span>
+              <span class="value" id="final-streak">0</span>
+            </div>
+          </div>
+
+          <div class="share-card" id="share-card" hidden></div>
+
+          <div class="go-actions">
+            <button class="btn btn-primary" id="btn-play-again" type="button">
+              Play Again
+            </button>
+            <button class="btn btn-secondary" id="btn-home" type="button">
+              Home
+            </button>
+          </div>
+          <button class="btn btn-ghost" id="btn-share" type="button">
+            Copy shareable result →
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================= RESULT OVERLAY ======================= -->
+    <div
+      class="overlay"
+      id="result-overlay"
+      role="alertdialog"
+      aria-labelledby="result-badge"
+      aria-modal="true"
+    >
+      <div class="result-card" id="result-card">
+        <p class="result-badge" id="result-badge">—</p>
+        <p class="result-score" id="result-score">—</p>
+        <p class="result-msg" id="result-msg">—</p>
+        <button class="btn btn-primary" id="result-next-btn" type="button">
+          Next Match →
         </button>
-
-        <div class="leaderboard">
-          <p class="leaderboard-title">Leaderboard</p>
-          <div id="leaderboard-list" aria-live="polite">
-            <p class="lb-empty">No games played yet — be the first on the board.</p>
-          </div>
-        </div>
       </div>
-    </section>
-
-    <!-- ======================= GAME SCREEN ======================= -->
-    <section class="screen" id="screen-game" aria-labelledby="game-heading">
-      <h2 class="visually-hidden" id="game-heading">Match prediction</h2>
-      <div class="game-wrap">
-        <div class="game-topbar">
-          <div class="pod">
-            Score <span class="num" id="game-score">0</span>
-          </div>
-          <div class="pod" id="game-progress-pod">
-            Match <span class="num" id="game-progress">1 / 1</span>
-          </div>
-          <div class="pod streak">
-            Streak <span class="num" id="game-streak">0</span>
-          </div>
-          <button class="mute-toggle" id="btn-mute" type="button" aria-pressed="false" aria-label="Mute sound effects">
-            🔊
-          </button>
-        </div>
-
-        <div class="progress-track" role="progressbar" aria-label="Tournament progress" aria-valuemin="0" aria-valuemax="100" id="progress-track">
-          <div class="progress-fill" id="progress-fill"></div>
-        </div>
-
-        <div class="match-meta">
-          <span class="match-stage" id="match-stage">—</span>
-          <div class="match-info">
-            <span id="match-date">—</span>
-            <span class="dot" aria-hidden="true">•</span>
-            <span id="match-venue">—</span>
-          </div>
-        </div>
-
-        <p class="draw-note" id="draw-note" aria-live="polite"></p>
-
-        <div class="arena" id="arena">
-          <button class="team-card" id="card-a" type="button" aria-pressed="false">
-            <div class="flag-wrap" id="flag-wrap-a">
-              <img id="flag-a" src="" alt="" />
-            </div>
-            <span class="team-name" id="name-a">—</span>
-            <span class="team-role">Team A</span>
-          </button>
-
-          <span class="vs-mark" aria-hidden="true">VS</span>
-
-          <button class="team-card" id="card-b" type="button" aria-pressed="false">
-            <div class="flag-wrap" id="flag-wrap-b">
-              <img id="flag-b" src="" alt="" />
-            </div>
-            <span class="team-name" id="name-b">—</span>
-            <span class="team-role">Team B</span>
-          </button>
-        </div>
-
-        <p class="arena-hint">Pick the winner — tap a card</p>
-      </div>
-    </section>
-
-    <!-- ======================= GAME OVER SCREEN ======================= -->
-    <section class="screen" id="screen-gameover" aria-labelledby="gameover-heading">
-      <div class="gameover-card">
-        <p class="go-badge">Run Complete</p>
-        <h2 class="go-title" id="gameover-heading">GAME OVER</h2>
-        <p class="go-sub" id="gameover-sub">—</p>
-        <p class="hs-flag" id="hs-flag">New High Score</p>
-
-        <div class="final-stats">
-          <div class="stat-cell">
-            <span class="label">Final Score</span>
-            <span class="value" id="final-score">0</span>
-          </div>
-          <div class="stat-cell">
-            <span class="label">Correct Picks</span>
-            <span class="value" id="final-correct">0</span>
-          </div>
-          <div class="stat-cell">
-            <span class="label">Best Streak</span>
-            <span class="value" id="final-streak">0</span>
-          </div>
-        </div>
-
-        <div class="share-card" id="share-card" hidden></div>
-
-        <div class="go-actions">
-          <button class="btn btn-primary" id="btn-play-again" type="button">Play Again</button>
-          <button class="btn btn-secondary" id="btn-home" type="button">Home</button>
-        </div>
-        <button class="btn btn-ghost" id="btn-share" type="button">Copy shareable result →</button>
-      </div>
-    </section>
-  </main>
-
-  <!-- ======================= RESULT OVERLAY ======================= -->
-  <div class="overlay" id="result-overlay" role="alertdialog" aria-labelledby="result-badge" aria-modal="true">
-    <div class="result-card" id="result-card">
-      <p class="result-badge" id="result-badge">—</p>
-      <p class="result-score" id="result-score">—</p>
-      <p class="result-msg" id="result-msg">—</p>
-      <button class="btn btn-primary" id="result-next-btn" type="button">Next Match →</button>
     </div>
-  </div>
 
-  <!-- ======================= LEADERBOARD NAME MODAL ======================= -->
-  <div class="modal-backdrop" id="modal-backdrop">
-    <div class="modal-box" role="dialog" aria-labelledby="modal-title" aria-modal="true">
-      <h2 id="modal-title">New High Score</h2>
-      <p>Add your name to the leaderboard.</p>
-      <label for="modal-input" class="visually-hidden">Your name</label>
-      <input class="modal-input" id="modal-input" maxlength="24" placeholder="Your name" autocomplete="off" />
-      <button class="btn btn-primary" id="modal-save-btn" type="button">Save to Leaderboard</button>
+    <!-- ======================= LEADERBOARD NAME MODAL ======================= -->
+    <div class="modal-backdrop" id="modal-backdrop">
+      <div
+        class="modal-box"
+        role="dialog"
+        aria-labelledby="modal-title"
+        aria-modal="true"
+      >
+        <h2 id="modal-title">New High Score</h2>
+        <p>Add your name to the leaderboard.</p>
+        <label for="modal-input" class="visually-hidden">Your name</label>
+        <input
+          class="modal-input"
+          id="modal-input"
+          maxlength="24"
+          placeholder="Your name"
+          autocomplete="off"
+        />
+        <button class="btn btn-primary" id="modal-save-btn" type="button">
+          Save to Leaderboard
+        </button>
+      </div>
     </div>
-  </div>
 
-  <script src="js/match-data.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/game-logic.js"></script>
-  <script src="js/ui.js"></script>
-</body>
+    <script src="js/match-data.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/game-logic.js"></script>
+    <script src="js/ui.js"></script>
+  </body>
 </html>

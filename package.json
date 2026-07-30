@@ -6,7 +6,12 @@
   "scripts": {
     "start": "npx serve ."
   },
-  "keywords": ["fifa", "world-cup-2026", "predictor-game", "vanilla-js"],
+  "keywords": [
+    "fifa",
+    "world-cup-2026",
+    "predictor-game",
+    "vanilla-js"
+  ],
   "license": "MIT",
   "dependencies": {},
   "devDependencies": {}
